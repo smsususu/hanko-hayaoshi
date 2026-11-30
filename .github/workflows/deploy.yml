@@ -29,9 +29,9 @@ jobs:
       - name: Build
         run: npm run build -- --base=/hanko-hayaoshi/
         env:
-              # Optional: set the repository variable GA_MEASUREMENT_ID (e.g. G-XXXXXXX)
-        # to enable Google Analytics. Empty = analytics disabled.
-        VITE_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
+          # Optional: set the repository variable GA_MEASUREMENT_ID (e.g. G-XXXXXXX)
+          # to enable Google Analytics. Empty = analytics disabled.
+          VITE_GA_ID: ${{ vars.GA_MEASUREMENT_ID }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
