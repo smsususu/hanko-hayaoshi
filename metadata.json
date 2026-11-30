@@ -1,0 +1,6 @@
+{
+  "name": "上司のハンコ早押し",
+  "description": "次々に現れる書類にタイミングよく承認印を押し続ける反射神経スコアアタック。真面目なオフィス風景と理不尽な妨害・実況のギャップを楽しむブラウザゲーム。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
