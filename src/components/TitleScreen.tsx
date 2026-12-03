@@ -95,7 +95,7 @@ export function TitleScreen({ highScore, onStart }: TitleScreenProps) {
               1
             </span>
             <span>
-              <strong>押印欄が光る瞬間</strong>に書類そのものをタップして承認印を押す。連続成功でコンボ倍率が上昇。
+              <strong>押印欄が光る瞬間</strong>に書類そのものをタップして承認印を押す。連続成功でコンボ倍率が上昇。早すぎ・遅すぎは<strong>ズレ印</strong>になり、コンボが途切れる。
             </span>
           </li>
           <li className="flex items-start gap-2.5">
@@ -103,7 +103,7 @@ export function TitleScreen({ highScore, onStart }: TitleScreenProps) {
               2
             </span>
             <span>
-              <strong>裏向き書類は押さずに見送る</strong>（押すと始末書+1、3枚で左遷）。赤の至急書類は高得点＆コンボ+3。
+              <strong>裏向き書類（白紙の裏面）は押さずに見送る</strong>。押さずにいれば時間切れで自動的に流れ、コンボは維持される（押すと始末書+1、3枚で左遷）。赤の至急書類は高得点＆コンボ+3。
             </span>
           </li>
           <li className="flex items-start gap-2.5">
@@ -111,7 +111,7 @@ export function TitleScreen({ highScore, onStart }: TitleScreenProps) {
               3
             </span>
             <span>
-              朱肉が薄くなると得点半減。右下の<strong>インク補充</strong>で回復しつつ、課長の手や部長通過を乗り切れ。
+              朱肉が薄くなると得点半減。右下の<strong>インク補充</strong>で回復しよう。課長の手は書類を隠す・ずらすだけ（判定は光のタイミング基準）。部長通過中は全てが止まり、制限時間も進まないので焦らなくてよい。
             </span>
           </li>
         </ol>
