@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, forwardRef } from 'react';
 import { soundEngine } from '../game/audio';
-import { pickCommentary, pickRemandExcuse } from '../game/commentary';
+import { pickCommentary } from '../game/commentary';
 import {
   FloatingTextPool,
   ParticlePool,
@@ -519,47 +519,23 @@ export const DeskCanvas = forwardRef<DeskCanvasHandle, DeskCanvasProps>(function
         return;
       }
 
-      // Check scheduled global disruption (Director Pass or Remand Event)
+      // Scheduled global event: Director Pass only.
+      // The Remand Event was abolished (2026-12-03, player feedback): a random
+      // event the player cannot prevent must not impose any penalty.
       if (s.elapsedRun >= s.nextGlobalEventAt && s.timeLeft > 4) {
         const diff = getDifficultyProfile(s.elapsedRun);
         s.nextGlobalEventAt = s.elapsedRun + diff.globalEventInterval * (0.85 + Math.random() * 0.3);
 
-        // Choose between Director Pass (freeze 1.3-1.8s) and Remand Event (presentation only; combo is NOT reset)
-        const triggerRemand = s.combo >= 2 && Math.random() < 0.45;
-        if (triggerRemand) {
-          // Remand Event no longer resets the combo: it is a random event the
-          // player cannot prevent, so only the presentation (banner, sound,
-          // shake, commentary) remains.
-          const excuse = pickRemandExcuse();
-          s.remandBanner = {
-            active: true,
-            reason: excuse,
-            timer: 0,
-            duration: 1.9,
-          };
-          s.shakeTrauma = Math.min(1, s.shakeTrauma + 0.5);
-          soundEngine.playRemandEvent();
-          setCommentary('remand_event');
-          floatingTextsRef.current.spawn(
-            sizeRef.current.width / 2,
-            topSafeRef.current + 120,
-            '差し戻し事件！',
-            '#B91C1C',
-            'コンボは無事！'
-          );
-          pushHudIfChanged();
-        } else {
-          s.directorPass = {
-            active: true,
-            progress: 0,
-            duration: 1.35 + Math.random() * 0.45,
-            direction: Math.random() < 0.5 ? 1 : -1,
-          };
-          soundEngine.playDirectorPass();
-          setCommentary('director_pass');
-          pushHudIfChanged();
-          return;
-        }
+        s.directorPass = {
+          active: true,
+          progress: 0,
+          duration: 1.35 + Math.random() * 0.45,
+          direction: Math.random() < 0.5 ? 1 : -1,
+        };
+        soundEngine.playDirectorPass();
+        setCommentary('director_pass');
+        pushHudIfChanged();
+        return;
       }
 
       // Update Manager's Hand disruption
