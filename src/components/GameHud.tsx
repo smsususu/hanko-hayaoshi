@@ -169,18 +169,6 @@ export function GameHud({
         </div>
       </div>
 
-      {/* Remand Event Alert Toast (non-blocking, center-top below HUD) */}
-      {hud.remandReason && (
-        <div className="mx-auto mt-2 w-[calc(100%-2rem)] max-w-sm border-2 border-[#7F1D1D] bg-[#FEF2F2] px-3.5 py-2 text-center shadow-[4px_4px_0_rgba(127,29,29,0.45)]">
-          <div className="text-xs font-black text-[#B91C1C]">
-            差し戻し事件発生！コンボ強制リセット
-          </div>
-          <div className="mt-0.5 text-xs font-semibold text-[#1F2937]">
-            理由：{hud.remandReason}
-          </div>
-        </div>
-      )}
-
       {/* Bottom Desk Zone: Dedicated Ink Refill Button (朱肉補充) in natural thumb reach */}
       <div className="mx-auto flex w-full max-w-4xl items-end justify-between px-3 pb-3 sm:px-5 sm:pb-4">
         {/* Quiet inline operational cue on left */}
