@@ -4,6 +4,7 @@ import { GameHud } from './components/GameHud';
 import { PauseModal } from './components/PauseModal';
 import { ResultModal } from './components/ResultModal';
 import { TitleScreen } from './components/TitleScreen';
+import { trackEvent } from './analytics';
 import { soundEngine } from './game/audio';
 import { pickCommentary } from './game/commentary';
 import { GAME_DURATION_SEC, INK_MAX } from './game/rules';
@@ -46,12 +47,18 @@ export default function App() {
       document.activeElement.blur();
     }
     document.body.dataset.state = 'playing';
+    trackEvent('game_start', { game: 'hanko-hayaoshi' });
     setResult(null);
     setPhase('playing');
     canvasHandleRef.current?.startNewRun();
   }, []);
 
   const handleGameOver = useCallback((runResult: RunResult) => {
+    trackEvent(runResult.endReason === 'timeup' ? 'game_clear' : 'game_over', {
+      game: 'hanko-hayaoshi',
+      score: runResult.score,
+      max_combo: runResult.maxCombo,
+    });
     document.body.dataset.state = 'gameover';
     setResult(runResult);
     setHighScore(loadHighScore());
