@@ -32,7 +32,6 @@ import type {
   GamePhase,
   HudSnapshot,
   ManagerHandState,
-  RemandBannerState,
   RunResult,
 } from '../game/types';
 
@@ -72,7 +71,6 @@ interface SimState {
   commentaryId: number;
   managerHand: ManagerHandState;
   directorPass: DirectorPassState;
-  remandBanner: RemandBannerState;
   nextGlobalEventAt: number;
   pendingEndReason: EndReason | null;
   pendingEndTimer: number;
@@ -118,12 +116,6 @@ function createInitialSimState(): SimState {
       duration: 1.6,
       direction: 1,
     },
-    remandBanner: {
-      active: false,
-      reason: '',
-      timer: 0,
-      duration: 1.5,
-    },
     nextGlobalEventAt: 16,
     pendingEndReason: null,
     pendingEndTimer: 0,
@@ -161,9 +153,8 @@ export const DeskCanvas = forwardRef<DeskCanvasHandle, DeskCanvasProps>(function
     const s = simRef.current;
     const displayTime = Math.max(0, Math.ceil(s.timeLeft));
     const lowInk = isLowInkLevel(s.ink);
-    const remand = s.remandBanner.active ? s.remandBanner.reason : null;
     const docLabel = s.activeDoc ? s.activeDoc.title : '待機中';
-    const key = `${s.score}|${s.combo}|${displayTime}|${s.demerits}|${s.ink}|${s.commentaryId}|${s.directorPass.active}|${remand ?? ''}|${docLabel}`;
+    const key = `${s.score}|${s.combo}|${displayTime}|${s.demerits}|${s.ink}|${s.commentaryId}|${s.directorPass.active}|${docLabel}`;
 
     if (force || key !== lastHudKeyRef.current) {
       lastHudKeyRef.current = key;
@@ -178,7 +169,6 @@ export const DeskCanvas = forwardRef<DeskCanvasHandle, DeskCanvasProps>(function
         commentary: s.commentary,
         commentaryId: s.commentaryId,
         directorPassing: s.directorPass.active,
-        remandReason: remand,
         activeDocLabel: docLabel,
       });
     }
@@ -469,14 +459,6 @@ export const DeskCanvas = forwardRef<DeskCanvasHandle, DeskCanvasProps>(function
       s.inkRefillFlash = Math.max(0, s.inkRefillFlash - dt);
       particlesRef.current.update(dt);
       floatingTextsRef.current.update(dt);
-
-      if (s.remandBanner.active) {
-        s.remandBanner.timer += dt;
-        if (s.remandBanner.timer >= s.remandBanner.duration) {
-          s.remandBanner.active = false;
-          pushHudIfChanged();
-        }
-      }
 
       // Pending game-over dramatic beat
       if (s.pendingEndReason) {
