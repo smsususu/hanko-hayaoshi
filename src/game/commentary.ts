@@ -11,7 +11,6 @@ export type CommentaryCategory =
   | 'reverse_mistake'
   | 'manager_hand'
   | 'director_pass'
-  | 'remand_event'
   | 'low_ink'
   | 'ink_refill'
   | 'demerit_warning'
@@ -86,11 +85,6 @@ export const COMMENTARY_LINES: Record<CommentaryCategory, readonly string[]> = {
     '部長がデスク前を通過中です。全員直立不動のため業務が一時停止いたします。',
     '部長の重厚なご巡回です。通過完了まで空気を含め一切の動きが止まります。',
     '部長通過イベント発生。謎の緊張感により時間が一時凍結いたしました。',
-  ],
-  remand_event: [
-    '突発的な差し戻し事件が発生。理不尽ではありますが、コンボは守られました。',
-    '上層部からの謎の差し戻しです。始末書は免れましたが士気に大打撃です。',
-    '「ハンコの気持ちが伝わらない」との理由で差し戻し。コンボは無事でございます。',
   ],
   low_ink: [
     '朱肉のインクが枯渇寸前です。薄い印影では得点が半減してしまいます。',
