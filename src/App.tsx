@@ -22,7 +22,6 @@ const INITIAL_HUD: HudSnapshot = {
   commentary: pickCommentary('start'),
   commentaryId: 0,
   directorPassing: false,
-  remandReason: null,
   activeDocLabel: '待機中',
 };
 
