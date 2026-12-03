@@ -524,10 +524,12 @@ export const DeskCanvas = forwardRef<DeskCanvasHandle, DeskCanvasProps>(function
         const diff = getDifficultyProfile(s.elapsedRun);
         s.nextGlobalEventAt = s.elapsedRun + diff.globalEventInterval * (0.85 + Math.random() * 0.3);
 
-        // Choose between Director Pass (freeze 1.3-1.8s) and Remand Event (combo reset, only meaningful if combo > 0 or still funny)
+        // Choose between Director Pass (freeze 1.3-1.8s) and Remand Event (presentation only; combo is NOT reset)
         const triggerRemand = s.combo >= 2 && Math.random() < 0.45;
         if (triggerRemand) {
-          s.combo = 0;
+          // Remand Event no longer resets the combo: it is a random event the
+          // player cannot prevent, so only the presentation (banner, sound,
+          // shake, commentary) remains.
           const excuse = pickRemandExcuse();
           s.remandBanner = {
             active: true,
@@ -543,7 +545,7 @@ export const DeskCanvas = forwardRef<DeskCanvasHandle, DeskCanvasProps>(function
             topSafeRef.current + 120,
             '差し戻し事件！',
             '#B91C1C',
-            'コンボ強制リセット'
+            'コンボは無事！'
           );
           pushHudIfChanged();
         } else {
