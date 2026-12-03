@@ -17,8 +17,7 @@ export type DisruptionType =
   | 'none'
   | 'manager_cover'
   | 'manager_shift'
-  | 'director_pass'
-  | 'remand_event';
+  | 'director_pass';
 
 export interface ActiveDocument {
   id: number;
@@ -80,13 +79,6 @@ export interface DirectorPassState {
   direction: 1 | -1;
 }
 
-export interface RemandBannerState {
-  active: boolean;
-  reason: string;
-  timer: number;
-  duration: number;
-}
-
 export interface HudSnapshot {
   score: number;
   combo: number;
@@ -98,7 +90,6 @@ export interface HudSnapshot {
   commentary: string;
   commentaryId: number;
   directorPassing: boolean;
-  remandReason: string | null;
   activeDocLabel: string;
 }
 
